@@ -1,6 +1,6 @@
 # job-pilot health check — spec: openspec/changes/add-health-check/
 #
-# Every 4 hours: probe the hosted endpoints job-pilot depends on (home-lab
+# Once a day at 01:17 UTC (8:17 PM EST; 9:17 PM during EDT): probe the hosted endpoints job-pilot depends on (home-lab
 # job-matcher API/agent, trace collectors, job-scout parquet on GitHub).
 # Free probes only — GET /health, never /analyze, /upload or any LLM call.
 # On any failure: a formatted alert email (same SMTP secrets as the digest)
@@ -9,7 +9,7 @@ name: job-pilot health check
 
 on:
   schedule:
-    - cron: "17 */4 * * *"     # off the :00 mark to dodge scheduler congestion
+    - cron: "17 1 * * *"       # 01:17 UTC = 8:17 PM EST; off the :00 mark to dodge scheduler congestion
   workflow_dispatch:
     inputs:
       force_email:
