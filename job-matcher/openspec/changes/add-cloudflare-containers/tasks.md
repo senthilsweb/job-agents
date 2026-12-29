@@ -1,0 +1,15 @@
+# Tasks — add-cloudflare-containers
+
+- [x] Proposal, design, spec
+- [x] `cloudflare/` Worker, Dockerfile, start.sh, wrangler.jsonc (typechecks)
+- [x] Docker build host: Colima profile `cf` (vm-type vz); the default qemu VM resets registry pushes
+- [x] Deploy to workers.dev; verified edge health, deep health (cold start ~5s), agent `/upload` -> API `resume_path` shares disk
+- [x] `/analyze` end to end (2026-12-28): scored report from a public posting, ~15-22s incl. cold start
+- [x] `POST /__restart` (x-admin-token) to apply env/secret changes (env is applied only at container start)
+- [x] Image installs `job_matcher[otel]`; Arize OTLP enabled (ARIZE_SPACE_ID/ARIZE_API_KEY secrets, ARIZE_PROJECT_NAME var). Trace arrival in Arize not yet confirmed.
+- [ ] LangSmith OTLP: OTEL_EXPORTER_OTLP_ENDPOINT=https://api.smith.langchain.com/otel and OTEL_EXPORTER_OTLP_HEADERS="x-api-key=<key>,Langsmith-Project=job-matcher" (needs the LangSmith key)
+- [x] Cutover (2026-12-28): tunnel DNS records deleted by owner, `wrangler deploy` attached `jobmatch-api` / `jobmatch-agent` Custom Domains; both serve from the Worker
+- [x] `workers_dev: false`; health check shows API and agent UP on the real hostnames; Databricks `match_sweep.py` upload+analyze flow verified (needs its own User-Agent, Cloudflare error 1010 otherwise)
+- [x] Container sleeps when idle (instance `inactive` ~10 min after last request)
+- [x] Update docs/DEPLOYMENT.md, README, ARCHITECTURE; health check probes `/health?deep=1`
+- [x] OpenObserve removed from job-pilot (separate commit)
