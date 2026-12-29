@@ -28,7 +28,7 @@ flowchart LR
 
     PG[playground<br/>Cloudflare Worker<br/>jobmatch.nathansweb.com] --> API
 
-    DOCS[openapi-docs<br/>Cloudflare Worker] -->|/openapi.json| API
+    DOCS[openapi-docs<br/>Cloudflare Worker<br/>jobmatch-docs.nathansweb.com] -->|/openapi.json| API
 
     API --> LLM[OpenAI]
     PILOT --> MAIL[Digest email<br/>cover letters + resume]

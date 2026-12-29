@@ -6,7 +6,7 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
   "vars": { "API_URL": "https://jobmatch-api.nathansweb.com" },
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "jobmatch-docs.nathansweb.com", "custom_domain": true }]
 }

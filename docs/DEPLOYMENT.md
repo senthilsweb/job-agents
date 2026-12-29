@@ -14,7 +14,7 @@ GitHub, on Cloudflare and on the home lab, and how to verify and roll back.
 | `agent-job-matcher-agent-service` | home lab (fallback) | `docker compose` (port 6011) |
 | playground | Cloudflare Worker (OpenNext) | `npm run cf:deploy` in `job-matcher/playground` (`jobmatch.nathansweb.com`) |
 | `agent-job-matcher-playground` | home lab (fallback) | `docker compose` (port 6012) |
-| openapi-docs | Cloudflare Worker (OpenNext) | `npm run cf:deploy` in `job-matcher/openapi-docs` |
+| openapi-docs | Cloudflare Worker (OpenNext) | `npm run cf:deploy` in `job-matcher/openapi-docs` (`jobmatch-docs.nathansweb.com`) |
 | `agent-job-matcher-openapi-docs` | home lab (fallback) | `docker compose` (port 6013) |
 
 The API and agent that job-pilot and job-scout call run on Cloudflare at
