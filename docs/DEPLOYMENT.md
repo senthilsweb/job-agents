@@ -25,9 +25,15 @@ separate private repo and still pulls the GHCR images by name (the
 API, agent, playground and openapi-docs remain fallbacks).
 **Image names never change**, so a rebuild needs only a pull.
 
-`chat-demo` in `job-matcher/docker-compose.yaml` uses
-`ghcr.io/senthilsweb/mcp-chat-client`, which is built from the separate
-`mcp-chat-client` repo, not from here.
+The chat demo (`jobmatch-chat.nathansweb.com`) runs as a Cloudflare Worker
+(static page plus a generated `runtime-config.js` that points at the agent
+service). It is built and deployed from the separate `mcp-chat-client` repo
+with `npx wrangler deploy`, not from here. `chat-demo` in
+`job-matcher/docker-compose.yaml` (the `ghcr.io/senthilsweb/mcp-chat-client`
+image) is the home-lab fallback.
+
+The MCP server is not a separate service: the agent service starts
+`mcp/index.js` as a stdio child process inside the same container.
 
 ## How images are built
 
