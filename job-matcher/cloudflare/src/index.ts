@@ -50,8 +50,12 @@ export default {
 
     // /health is answered by the Worker so uptime probes never wake (or bill) the
     // container. /health?deep=1 proxies to the container (this will cold-start it).
+    // Browser widgets (the chat demo's status pill) fetch it cross-origin, so it
+    // carries the same open CORS policy the agent service itself uses.
     if (path === "/health" && !url.searchParams.has("deep")) {
-      return Response.json({ status: "ok", edge: true, service: port === AGENT_PORT ? "agent" : "api" });
+      const cors = { "access-control-allow-origin": "*", "access-control-allow-methods": "*", "access-control-allow-headers": "*" };
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+      return Response.json({ status: "ok", edge: true, service: port === AGENT_PORT ? "agent" : "api" }, { headers: cors });
     }
 
     // Token-guarded: stop the container so the next request starts it with fresh
