@@ -7,6 +7,6 @@
   "observability": { "enabled": true },
   "vars": { "API_URL": "https://jobmatch-api.nathansweb.com" },
   "workers_dev": true,
-  "preview_urls": false
-  // Custom domain is added once its hostname is chosen (and any old DNS record deleted).
+  "preview_urls": false,
+  "routes": [{ "pattern": "jobmatch-docs.nathansweb.com", "custom_domain": true }]
 }
