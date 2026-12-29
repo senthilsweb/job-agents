@@ -75,7 +75,7 @@ Docker builds run from the repo root because job-pilot's image also copies
 | `LETTERHEAD_PHONE` | pilot | phone for letters and resumes (repo copies are scrubbed) |
 | `TYPESAFE_API_KEY` | pilot, health | Jev key (console.typesafe.ai/keys) |
 | `LANGSMITH_API_KEY` | pilot | optional; tracing is off when empty |
-| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS` | pilot, health | OpenObserve; must be reachable from GitHub (a `localhost` value will not work) |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS` | pilot | unused since OpenObserve was removed; safe to delete |
 | `PHOENIX_COLLECTOR_ENDPOINT`, `PHOENIX_CLIENT_HEADERS` | pilot, health | Arize; endpoint is the base `https://otlp.arize.com`, **without** `/v1` |
 
 Secrets are write-only in GitHub. To move them between repos, use a one-off

@@ -68,7 +68,7 @@ phone number ever reaches a committed resume.
 | `JEV_MODE` | `off` (default), `shadow` or `enforce`; see [Jev gate](jev.md). In CI it is the repository variable of the same name |
 | `TYPESAFE_API_KEY` | TypeSafe Jev key; without it the gate is `off` |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | LangSmith tracing (optional) |
-| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS` | OpenObserve span export (optional) |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS` | optional generic OTLP span export (unset by default; OpenObserve was removed) |
 | `PHOENIX_COLLECTOR_ENDPOINT`, `PHOENIX_CLIENT_HEADERS` | Arize (cloud `otlp.arize.com` or local Phoenix) (optional) |
 
 All observability values are optional: when one is missing, the run
