@@ -28,7 +28,7 @@ job-scout ──parquet + trends/YYYYMMDD tag──► job-pilot ──/upload, 
 | 3 | `agent-job-matcher` | `job-matcher/backend` | FastAPI scoring service (`/upload`, `/analyze`, `/health`) and CLI | service (Cloudflare Containers) | 6010 |
 | 4 | `agent-job-matcher-agent-service` | `job-matcher/mcp/agent-service` | Chat/MCP agent service (REST and SSE) on top of the API | service (Cloudflare Containers) | 6011 |
 | 5 | `agent-job-matcher-playground` | `job-matcher/playground` | Next.js web GUI to try a resume against a job | Cloudflare Worker (`jobmatch.nathansweb.com`) | 6012 |
-| 6 | `agent-job-matcher-openapi-docs` | `job-matcher/openapi-docs` | Next.js web GUI rendering the API reference | service (home lab) | 6013 |
+| 6 | `agent-job-matcher-openapi-docs` | `job-matcher/openapi-docs` | Next.js web GUI rendering the API reference | Cloudflare Worker | 6013 |
 
 Also in the repo, not images: the static
 [DuckDB console](utils/duckdb-s3-console.html) (published at `/console/`) and the

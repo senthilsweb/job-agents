@@ -32,7 +32,12 @@ const BRAND_CSS = `
 export async function GET() {
   let spec: unknown;
   try {
-    const res = await fetch(`${API_URL}/openapi.json`, { cache: "no-store" });
+    // On Cloudflare, cache the spec at the edge for an hour so a page view
+    // does not wake the matcher container; the `cf` option is ignored elsewhere.
+    const res = await fetch(`${API_URL}/openapi.json`, {
+      cache: "no-store",
+      cf: { cacheTtl: 3600, cacheEverything: true },
+    } as RequestInit);
     if (!res.ok) throw new Error(`backend returned ${res.status}`);
     spec = await res.json();
   } catch (err) {

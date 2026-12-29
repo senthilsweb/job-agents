@@ -14,14 +14,15 @@ GitHub, on Cloudflare and on the home lab, and how to verify and roll back.
 | `agent-job-matcher-agent-service` | home lab (fallback) | `docker compose` (port 6011) |
 | playground | Cloudflare Worker (OpenNext) | `npm run cf:deploy` in `job-matcher/playground` (`jobmatch.nathansweb.com`) |
 | `agent-job-matcher-playground` | home lab (fallback) | `docker compose` (port 6012) |
-| `agent-job-matcher-openapi-docs` | home lab | `docker compose` (port 6013) |
+| openapi-docs | Cloudflare Worker (OpenNext) | `npm run cf:deploy` in `job-matcher/openapi-docs` |
+| `agent-job-matcher-openapi-docs` | home lab (fallback) | `docker compose` (port 6013) |
 
 The API and agent that job-pilot and job-scout call run on Cloudflare at
 `jobmatch-api` and `jobmatch-agent` on the project domain (see
 `job-matcher/cloudflare/README.md`); the container is
 built by Wrangler, not pulled from GHCR. The home lab's compose file is in a
 separate private repo and still pulls the GHCR images by name (the
-openapi-docs run only there; the API, agent and playground remain fallbacks).
+API, agent, playground and openapi-docs remain fallbacks).
 **Image names never change**, so a rebuild needs only a pull.
 
 `chat-demo` in `job-matcher/docker-compose.yaml` uses

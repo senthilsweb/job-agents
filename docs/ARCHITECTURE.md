@@ -28,9 +28,7 @@ flowchart LR
 
     PG[playground<br/>Cloudflare Worker<br/>jobmatch.nathansweb.com] --> API
 
-    subgraph LAB[Home lab - docker compose]
-      DOCS[openapi-docs<br/>Next.js :6013]
-    end
+    DOCS[openapi-docs<br/>Cloudflare Worker] -->|/openapi.json| API
 
     API --> LLM[OpenAI]
     PILOT --> MAIL[Digest email<br/>cover letters + resume]

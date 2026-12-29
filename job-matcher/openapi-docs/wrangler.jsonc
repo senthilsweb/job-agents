@@ -1,0 +1,12 @@
+{
+  "name": "job-matcher-openapi-docs",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "vars": { "API_URL": "https://jobmatch-api.nathansweb.com" },
+  "workers_dev": true,
+  "preview_urls": false
+  // Custom domain is added once its hostname is chosen (and any old DNS record deleted).
+}
