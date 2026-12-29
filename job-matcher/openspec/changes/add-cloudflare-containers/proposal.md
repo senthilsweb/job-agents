@@ -19,4 +19,4 @@ runs and scales to zero, so a daily digest costs about the plan fee.
 
 ## Out of scope
 
-Playground, openapi-docs and chat-demo (static; later via Workers Static Assets).
+openapi-docs and chat-demo. (The playground was added to this change: see tasks.)

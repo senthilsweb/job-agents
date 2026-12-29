@@ -13,3 +13,4 @@
 - [x] Container sleeps when idle (instance `inactive` ~10 min after last request)
 - [x] Update docs/DEPLOYMENT.md, README, ARCHITECTURE; health check probes `/health?deep=1`
 - [x] OpenObserve removed from job-pilot (separate commit)
+- [x] Playground ported to a Cloudflare Worker with the OpenNext adapter (Next 16.2.10 -> 16.5.3); `jobmatch.nathansweb.com` attached after the tunnel record was deleted; real /api/analyze verified (4.8s warm)

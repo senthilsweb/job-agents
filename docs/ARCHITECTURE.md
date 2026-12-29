@@ -26,11 +26,11 @@ flowchart LR
       AGENT --> API
     end
 
+    PG[playground<br/>Cloudflare Worker<br/>jobmatch.nathansweb.com] --> API
+
     subgraph LAB[Home lab - docker compose]
-      PG[playground<br/>Next.js :6012]
       DOCS[openapi-docs<br/>Next.js :6013]
     end
-    PG --> AGENT
 
     API --> LLM[OpenAI]
     PILOT --> MAIL[Digest email<br/>cover letters + resume]
