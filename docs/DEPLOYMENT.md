@@ -1,7 +1,7 @@
 # Deployment
 
 At the end you will know where each of the six images runs, what to set in
-GitHub and on the home lab, and how to verify and roll back.
+GitHub, on Cloudflare and on the home lab, and how to verify and roll back.
 
 ## What runs where
 
@@ -9,13 +9,19 @@ GitHub and on the home lab, and how to verify and roll back.
 |---|---|---|
 | `job-scout` | GitHub Actions runner | `job-scout daily trends` workflow (11:00 UTC) |
 | `job-pilot` | GitHub Actions runner | `job-pilot daily digest` workflow (after trends) |
-| `agent-job-matcher` | home lab | `docker compose` (port 6010) |
-| `agent-job-matcher-agent-service` | home lab | `docker compose` (port 6011) |
+| job-matcher API and agent service | Cloudflare Containers | `wrangler deploy` in `job-matcher/cloudflare` (one container, ports 6010 and 6011) |
+| `agent-job-matcher` | home lab (fallback) | `docker compose` (port 6010) |
+| `agent-job-matcher-agent-service` | home lab (fallback) | `docker compose` (port 6011) |
 | `agent-job-matcher-playground` | home lab | `docker compose` (port 6012) |
 | `agent-job-matcher-openapi-docs` | home lab | `docker compose` (port 6013) |
 
-The home lab's compose file is in a separate private repo and pulls these
-images by name. **Image names never change**, so a rebuild needs only a pull.
+The API and agent that job-pilot and job-scout call run on Cloudflare at
+`jobmatch-api` and `jobmatch-agent` on the project domain (see
+`job-matcher/cloudflare/README.md`); the container is
+built by Wrangler, not pulled from GHCR. The home lab's compose file is in a
+separate private repo and still pulls the GHCR images by name (the
+playground and docs run only there, and the API and agent remain a fallback).
+**Image names never change**, so a rebuild needs only a pull.
 
 `chat-demo` in `job-matcher/docker-compose.yaml` uses
 `ghcr.io/senthilsweb/mcp-chat-client`, which is built from the separate
@@ -69,7 +75,7 @@ Docker builds run from the repo root because job-pilot's image also copies
 
 | Secret | Used by | Purpose |
 |---|---|---|
-| `JOBMATCH_API_BASE`, `JOBMATCH_AGENT_BASE` | pilot, health | public URLs of the home-lab API and agent |
+| `JOBMATCH_API_BASE`, `JOBMATCH_AGENT_BASE` | pilot, health | public URLs of the matcher API and agent (the Cloudflare custom domains) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | pilot, health | Gmail SMTP (app password) |
 | `DIGEST_FROM`, `DIGEST_TO` | pilot, health | sender and recipient(s); `DIGEST_TO` may be comma-separated |
 | `LETTERHEAD_PHONE` | pilot | phone for letters and resumes (repo copies are scrubbed) |
@@ -113,7 +119,21 @@ git tag trends/YYYYMMDD <commit-with-that-parquet> && git push origin trends/YYY
 
 A run that finds no tag within 8 days fails loudly rather than guess.
 
-## Deploy the home lab
+## Deploy the matcher on Cloudflare
+
+```bash
+cd job-matcher/cloudflare
+npx wrangler deploy
+curl -fsS "https://jobmatch-api.nathansweb.com/health?deep=1"
+curl -fsS "https://jobmatch-agent.nathansweb.com/health?deep=1"
+```
+
+Secrets, restarts and rollback are in
+`job-matcher/cloudflare/README.md`.
+If a client gets Cloudflare error 1010, it is sending a default
+`Python-urllib` User-Agent; set a custom one.
+
+## Deploy the home lab (fallback and front ends)
 
 ```bash
 docker compose pull
@@ -144,15 +164,18 @@ No code change or redeploy is needed for any of these.
 
 ## Roll back an image
 
-Pull a previous digest or tag on the home lab (`docker compose pull` with the
-tag pinned in the compose file). For job-pilot, revert the commit; the image
-rebuilds on main.
+For the matcher on Cloudflare, redeploy the previous commit (`npx wrangler
+deploy`) or run `npx wrangler rollback`. On the home lab, pull a previous
+digest or tag (`docker compose pull` with the tag pinned in the compose
+file). For job-pilot, revert the commit; the image rebuilds on main.
 
 ## Troubleshooting
 
 | Symptom | Likely cause |
 |---|---|
-| Run is green but nothing matched | home-lab API behind the tunnel returned 502; check the health-check email |
+| Run is green but nothing matched | matcher API or agent unreachable or failing; check the health-check email |
+| Health probe shows HTTP 5xx or "no Container instance available" | container still provisioning after a deploy, or at its instance limit; wait and retry |
+| Matcher changes not taking effect after a secret change | the container reads its env only at start; `POST /__restart` |
 | `no trends tag found within 8 days` | missing baseline tags (see Baseline continuity) |
 | `permission_denied` pushing an image | package not linked to this repo (GHCR package access) |
 | Spans missing in Arize, HTTP 200 on export | endpoint ends in `/v1` (path doubles) or project name not set |

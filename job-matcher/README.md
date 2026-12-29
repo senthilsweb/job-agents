@@ -43,6 +43,7 @@ cp .env.example .env                      # set MODEL_ANALYST + your provider ke
 | See a visual fit report in 5 minutes | `docker compose up -d` → http://localhost:6012 — [Getting Started](docs/getting-started.md) |
 | Analyze from the terminal | `pip install -e "backend[dev]"` then `jobmatch analyze --resume my-resume.pdf --job <url>` |
 | Call the REST API | `docker compose up -d api` → `POST :6010/analyze` — [Surfaces](docs/surfaces.md) |
+| Host it on Cloudflare | `cd cloudflare && npx wrangler deploy` — `cloudflare/README.md` |
 | Use it from Claude Desktop | the MCP server — [mcp/README.md](mcp/README.md) |
 | Embed it in Python | `from job_matcher import run_analysis` — [Surfaces](docs/surfaces.md) |
 | Configure models, telemetry, templates | [Configuration](docs/configuration.md) |

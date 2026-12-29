@@ -25,8 +25,8 @@ job-scout ──parquet + trends/YYYYMMDD tag──► job-pilot ──/upload, 
 |---|---|---|---|---|---|
 | 1 | `job-scout` | `job-scout/` | Scrapes ATS boards, writes the daily parquet and trends | batch job (GitHub Actions) | n/a |
 | 2 | `job-pilot` | `job-pilot/` | LangGraph digest pipeline with the Jev gate | batch job (GitHub Actions) | n/a |
-| 3 | `agent-job-matcher` | `job-matcher/backend` | FastAPI scoring service (`/upload`, `/analyze`, `/health`) and CLI | service (home lab) | 6010 |
-| 4 | `agent-job-matcher-agent-service` | `job-matcher/mcp/agent-service` | Chat/MCP agent service (REST and SSE) on top of the API | service (home lab) | 6011 |
+| 3 | `agent-job-matcher` | `job-matcher/backend` | FastAPI scoring service (`/upload`, `/analyze`, `/health`) and CLI | service (Cloudflare Containers) | 6010 |
+| 4 | `agent-job-matcher-agent-service` | `job-matcher/mcp/agent-service` | Chat/MCP agent service (REST and SSE) on top of the API | service (Cloudflare Containers) | 6011 |
 | 5 | `agent-job-matcher-playground` | `job-matcher/playground` | Next.js web GUI to try a resume against a job | service (home lab) | 6012 |
 | 6 | `agent-job-matcher-openapi-docs` | `job-matcher/openapi-docs` | Next.js web GUI rendering the API reference | service (home lab) | 6013 |
 
@@ -54,14 +54,15 @@ error falls back to the old rules and flags the digest). Details:
 | Daily digest and health check | [job-pilot/docs/runbook.md](job-pilot/docs/runbook.md) |
 | Matcher API and stack | [job-matcher/docs/runbook.md](job-matcher/docs/runbook.md) |
 
-Health check: `job-pilot health check` runs every 4 hours and emails an alert
-when the home-lab API/agent, trace collectors, Jev or the trends data are down.
+Health check: `job-pilot health check` runs once a day (8:17 PM EST) and emails
+an alert when the matcher API/agent, Phoenix traces, Jev or the trends data are
+down.
 It makes only free probes, never an OpenAI or paid call.
 
 ## Naming
 
 - Projects use `job-<role>` for directories, workflow files and docs paths.
-- **Image names are frozen**: the home-lab deployment pulls
+- **Image names are frozen**: the home-lab deployment (and the fallback) pulls
   `ghcr.io/senthilsweb/agent-job-matcher*`, so the matcher images keep their
   historical `agent-` prefix. Do not rename them.
 - Workflow files are prefixed by project: `job-scout-*`, `job-matcher-*`,

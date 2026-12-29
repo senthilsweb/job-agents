@@ -1,8 +1,10 @@
 # job-pilot health check — spec: openspec/changes/add-health-check/
 #
-# Once a day at 01:17 UTC (8:17 PM EST; 9:17 PM during EDT): probe the hosted endpoints job-pilot depends on (home-lab
-# job-matcher API/agent, trace collectors, job-scout parquet on GitHub).
-# Free probes only — GET /health, never /analyze, /upload or any LLM call.
+# Once a day at 01:17 UTC (8:17 PM EST, 9:17 PM during EDT): probe the
+# endpoints job-pilot depends on — the job-matcher API/agent on Cloudflare
+# Containers (/health?deep=1 wakes the container, no LLM call), Phoenix
+# traces, Jev, and the job-scout parquet on GitHub.
+# Free probes only — never /analyze, /upload or any LLM call.
 # On any failure: a formatted alert email (same SMTP secrets as the digest)
 # and a red run. No artifacts, no hosts in logs (public repo).
 name: job-pilot health check

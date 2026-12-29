@@ -20,14 +20,17 @@ flowchart LR
     PILOT -->|3 typed questions<br/>public job facts only| JEV[TypeSafe Jev<br/>System One]
     PILOT -->|/upload + /analyze| API
 
-    subgraph LAB[Home lab - docker compose]
-      API[agent-job-matcher<br/>FastAPI :6010]
+    subgraph CF[Cloudflare Containers - one container]
+      API[job-matcher API<br/>FastAPI :6010]
       AGENT[agent-service<br/>MCP + SSE :6011]
+      AGENT --> API
+    end
+
+    subgraph LAB[Home lab - docker compose]
       PG[playground<br/>Next.js :6012]
       DOCS[openapi-docs<br/>Next.js :6013]
-      AGENT --> API
-      PG --> AGENT
     end
+    PG --> AGENT
 
     API --> LLM[OpenAI]
     PILOT --> MAIL[Digest email<br/>cover letters + resume]

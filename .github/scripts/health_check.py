@@ -33,7 +33,7 @@ RAW = "https://raw.githubusercontent.com/senthilsweb/job-agents/main/job-scout/d
 class Check:
     label: str
     why: str            # what breaks in job-pilot if this is down
-    where: str          # "home lab" / "cloud" — tells you where to look
+    where: str          # "cloudflare" / "cloud" — tells you where to look
     url: str | None
     path: str = ""
     # "ok200": must answer 200.  "reachable": any HTTP answer below 500
@@ -98,12 +98,15 @@ def probe(c: Check) -> None:
 
 def build_checks(env=os.environ) -> list[Check]:
     return [
+        # ?deep=1 goes through the Worker to the container (the Worker alone
+        # answers plain /health), so this proves the service really runs. It
+        # wakes the container (~5 s cold start) but makes no LLM call.
         Check("job-matcher API", "/analyze scoring — no matches or cover letters without it",
-              "home lab", env.get("JOBMATCH_API_BASE"), "/health"),
+              "cloudflare", env.get("JOBMATCH_API_BASE"), "/health?deep=1"),
         Check("job-matcher agent", "/upload of job descriptions — every match fails without it",
-              "home lab", env.get("JOBMATCH_AGENT_BASE"), "/health"),
+              "cloudflare", env.get("JOBMATCH_AGENT_BASE"), "/health?deep=1"),
         Check("Phoenix traces", "no traces in Phoenix/Arize (run still succeeds)",
-              "home lab", env.get("PHOENIX_COLLECTOR_ENDPOINT"), mode="otlp",
+              "cloud", env.get("PHOENIX_COLLECTOR_ENDPOINT"), mode="otlp",
               headers_env="PHOENIX_CLIENT_HEADERS"),
         Check("TypeSafe Jev", "Jev gate falls back to the string rules (digest still sends)",
               "cloud", "https://api.typesafe.ai/v1/systemone", mode="reachable"),
