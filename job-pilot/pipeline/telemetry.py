@@ -3,7 +3,7 @@
 Design: openspec/changes/add-job-pilot/design.md §Observability.
 - LangSmith is native to LangGraph: LANGSMITH_TRACING=true +
   LANGSMITH_API_KEY in env is all it takes — no code here.
-- OTel spans dual-export to OpenObserve and local Arize Phoenix using
+- OTel spans export to Arize Phoenix (and any generic OTLP endpoint) using
   the repo's env contract. Each endpoint env var holds the FULL OTLP
   HTTP traces URL (.../v1/traces).
 - Missing/broken telemetry env degrades to a logged warning, never a

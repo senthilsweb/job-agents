@@ -59,7 +59,7 @@ run can still finish. The health-check email is the signal for that.
 ## Telemetry
 
 Every run is one LangSmith trace (project `job-pilot`) and one OTel
-trace fanned out to OpenObserve and Arize. Missing telemetry
+trace sent to Arize Phoenix. Missing telemetry
 configuration degrades to a logged warning — it never blocks the email.
 
 Next: [CI/CD](ci-cd.md)

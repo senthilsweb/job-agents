@@ -53,8 +53,8 @@ GHCR image `ghcr.io/senthilsweb/job-pilot` (built by
 
 `JOBMATCH_API_BASE`, `JOBMATCH_AGENT_BASE`, `SMTP_HOST`, `SMTP_PORT`,
 `SMTP_USER`, `SMTP_PASS`, `DIGEST_TO`, `DIGEST_FROM`, and optionally
-`LANGSMITH_API_KEY`, `OTEL_EXPORTER_OTLP_ENDPOINT`,
-`OTEL_EXPORTER_OTLP_HEADERS`.
+`LANGSMITH_API_KEY`, `PHOENIX_COLLECTOR_ENDPOINT`,
+`PHOENIX_CLIENT_HEADERS`.
 
 Two guards bound the LLM bill: `RUN_PAID_MATCH=1` must be set for any
 paid call, and a delta larger than `max_jobs_per_run` (25) skips the
@@ -89,7 +89,7 @@ fallback to the string rules on low confidence or any error. See
 ## Observability and failures
 
 LangGraph traces go to LangSmith (`LANGSMITH_TRACING=true`); OTel spans
-dual-export to OpenObserve and local Arize Phoenix. Missing telemetry
+export to Arize Phoenix. Missing telemetry
 env just logs a warning — the email always comes first. Per-job
 failures (a board API down, one analyze error) appear in the digest's
 Failures section; run-level failures exit non-zero so the workflow goes

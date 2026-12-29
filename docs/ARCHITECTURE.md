@@ -31,7 +31,7 @@ flowchart LR
 
     API --> LLM[OpenAI]
     PILOT --> MAIL[Digest email<br/>cover letters + resume]
-    PILOT -.->|OTLP| TRACES[Arize + OpenObserve]
+    PILOT -.->|OTLP| TRACES[Arize Phoenix + LangSmith]
     HEALTH -.->|GET /health| API
     HEALTH -.-> AGENT
     HEALTH -.-> JEV
